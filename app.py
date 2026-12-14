@@ -51,26 +51,17 @@ REGIONS: dict[str, dict[str, Any]] = {
 }
 
 app = FastAPI(title="SIBanjirSat API", version="2.1.0")
-# Origin frontend. Tambahkan domain Vercel saat deploy, mis.:
-#   SIBANJIRSAT_ALLOWED_ORIGINS=https://sibanjirsat.vercel.app
+# API ini publik, read-only, tanpa auth maupun cookie, jadi semua origin boleh
+# membaca. Batasi lewat env bila perlu:
+#   SIBANJIRSAT_ALLOWED_ORIGINS=https://a.example,https://b.example
 ALLOWED_ORIGINS = [
     origin.strip()
-    for origin in os.environ.get(
-        "SIBANJIRSAT_ALLOWED_ORIGINS",
-        "http://127.0.0.1:5173,http://localhost:5173,http://127.0.0.1:8000,http://localhost:8000",
-    ).split(",")
+    for origin in os.environ.get("SIBANJIRSAT_ALLOWED_ORIGINS", "*").split(",")
     if origin.strip()
 ]
-# Domain Vercel (production, preview, git-*) selalu berakhiran .vercel.app dan
-# berubah tiap deploy preview, jadi dicocokkan lewat regex, bukan daftar tetap.
-ALLOWED_ORIGIN_REGEX = os.environ.get(
-    "SIBANJIRSAT_ALLOWED_ORIGIN_REGEX",
-    r"https://([a-z0-9-]+\.)*vercel\.app|http://(127\.0\.0\.1|localhost)(:\d+)?",
-)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=ALLOWED_ORIGINS,
-    allow_origin_regex=ALLOWED_ORIGIN_REGEX,
     allow_methods=["*"],
     allow_headers=["*"],
 )

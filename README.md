@@ -19,9 +19,7 @@ Procfile            alternatif Nixpacks: `uvicorn app:app`
 1. Push folder ini sebagai root repo GitHub.
 2. Railway → New Project → Deploy from GitHub repo. Dockerfile terdeteksi otomatis.
 3. Variables (opsional):
-   - `SIBANJIRSAT_ALLOWED_ORIGINS=https://domain-frontend` — daftar origin tambahan (dipisah koma).
-   - `SIBANJIRSAT_ALLOWED_ORIGIN_REGEX` — override pola CORS. Default sudah mengizinkan semua
-     `*.vercel.app` dan localhost, jadi deploy Vercel biasa tidak perlu variabel apa pun.
+   - `SIBANJIRSAT_ALLOWED_ORIGINS` — default `*` (API publik read-only). Isi daftar dipisah koma untuk membatasi.
 4. Setelah deploy, `https://<domain>/api/health` harus `{"status":"ok",...}`.
 
 Tanpa variabel apa pun app langsung jalan; UI ada di `/`.

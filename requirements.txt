@@ -1,0 +1,7 @@
+fastapi>=0.115
+# FastAPI >=0.165 memanggil opentelemetry._logs.get_logger(name, version, provider)
+# secara posisional. opentelemetry-api 1.46 mengubah signature itu menjadi
+# keyword-only, sehingga setiap request 500 di fastapi/telemetry/_asgi.py.
+opentelemetry-api<1.46
+uvicorn[standard]>=0.30
+rasterio>=1.4

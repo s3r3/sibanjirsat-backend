@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import csv
 import json
-import os
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -51,17 +50,11 @@ REGIONS: dict[str, dict[str, Any]] = {
 }
 
 app = FastAPI(title="SIBanjirSat API", version="2.1.0")
-# API ini publik, read-only, tanpa auth maupun cookie, jadi semua origin boleh
-# membaca. Batasi lewat env bila perlu:
-#   SIBANJIRSAT_ALLOWED_ORIGINS=https://a.example,https://b.example
-ALLOWED_ORIGINS = [
-    origin.strip()
-    for origin in os.environ.get("SIBANJIRSAT_ALLOWED_ORIGINS", "*").split(",")
-    if origin.strip()
-]
+# API publik, read-only, tanpa auth/cookie: semua origin boleh membaca.
+# Tidak dibaca dari environment supaya variable yang salah tidak mematikan CORS.
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=ALLOWED_ORIGINS,
+    allow_origins=["*"],
     allow_methods=["*"],
     allow_headers=["*"],
 )

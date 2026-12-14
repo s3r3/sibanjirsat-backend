@@ -18,8 +18,7 @@ Procfile            alternatif Nixpacks: `uvicorn app:app`
 
 1. Push folder ini sebagai root repo GitHub.
 2. Railway → New Project → Deploy from GitHub repo. Dockerfile terdeteksi otomatis.
-3. Variables (opsional):
-   - `SIBANJIRSAT_ALLOWED_ORIGINS` — default `*` (API publik read-only). Isi daftar dipisah koma untuk membatasi.
+3. Tidak perlu variable CORS: API mengizinkan semua origin (publik, read-only).
 4. Setelah deploy, `https://<domain>/api/health` harus `{"status":"ok",...}`.
 
 Tanpa variabel apa pun app langsung jalan; UI ada di `/`.

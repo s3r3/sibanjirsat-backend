@@ -61,9 +61,16 @@ ALLOWED_ORIGINS = [
     ).split(",")
     if origin.strip()
 ]
+# Domain Vercel (production, preview, git-*) selalu berakhiran .vercel.app dan
+# berubah tiap deploy preview, jadi dicocokkan lewat regex, bukan daftar tetap.
+ALLOWED_ORIGIN_REGEX = os.environ.get(
+    "SIBANJIRSAT_ALLOWED_ORIGIN_REGEX",
+    r"https://([a-z0-9-]+\.)*vercel\.app|http://(127\.0\.0\.1|localhost)(:\d+)?",
+)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=ALLOWED_ORIGINS,
+    allow_origin_regex=ALLOWED_ORIGIN_REGEX,
     allow_methods=["*"],
     allow_headers=["*"],
 )
